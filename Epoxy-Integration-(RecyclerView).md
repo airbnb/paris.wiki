@@ -1,0 +1,3 @@
+[Epoxy](https://github.com/airbnb/epoxy) is an awesome Airbnb Android library for building complex screens in a RecyclerView. It integrates with Paris and allows you to style and restyle recyclable views easily and efficiently.
+
+If you're already familiar with Epoxy you can jump straight to its [documentation about the Paris integration](https://github.com/airbnb/epoxy/wiki/Paris-Integration-(Dynamic-Styling)). Otherwise start with its [Basic Usage guide](https://github.com/airbnb/epoxy/wiki/Basic-Usage).
