@@ -14,6 +14,9 @@
   - [[Linking Styles to Views|Custom-Views#linking-styles-to-custom-views]]
 - [[How-tos|How-do-I...]]
 
+### Add Ons
+- [[Epoxy (RecyclerView)|Epoxy-Integration-(RecyclerView)]]
+
 ### Advanced
 - [[Library Modules|Library-Modules]]
   - [[Paris Classes|Library-Modules#paris-classes]]
