@@ -26,6 +26,23 @@ apply plugin: 'com.jakewharton.butterknife'
 
 Now make sure you use R2 instead of R inside all Paris annotations:
 
+```kotlin
+@Styleable("MyHeader")
+class MyHeader(...) : ViewGroup(...) {
+
+    @StyleableChild(R2.styleable.MyHeader_titleStyle)
+    lateinit var title: TextView
+    
+    @Attr(R2.styleable.MyHeader_title)
+    fun setTitle(title: String?) {
+        ...
+    }
+
+    ...
+}
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 @Styleable("MyHeader")
 public class MyHeader extends ViewGroup {
@@ -41,6 +58,7 @@ public class MyHeader extends ViewGroup {
     ...
 }
 ```
+</details>
 
 ### Why is Paris using a Butter Knife plugin?
 
