@@ -13,6 +13,20 @@ In this case the attribute is already defined by Android so we don't specify the
 
 Then we create a new proxy class whose sole purpose is to map attribute values to the view. All proxy classes must extend `BaseProxy<P, V>` where `P` is the Proxy's own type and `V` is the view type that's being proxies.
 
+```kotlin
+@Styleable("Paris_TextView")
+class TextViewProxy(view: TextView) : BaseProxy<TextViewProxy, TextView>(view) {
+
+    @Attr(R2.styleable.Paris_TextView_android_text)
+    fun setText(text: CharSequence?) {
+        view.text = text
+    }
+
+    ...
+}
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 @Styleable("Paris_TextView")
 public class TextViewProxy extends BaseProxy<TextViewProxy, TextView> {
@@ -29,8 +43,9 @@ public class TextViewProxy extends BaseProxy<TextViewProxy, TextView> {
     ...
 }
 ```
+</details><br/>
 
-Proxies must declare a constructor that receives the view to be proxied as a single parameter and passes it to `super`. The view can be accessed through `getView()` to forward attribute values.
+Proxies must declare a constructor that receives the view to be proxied as a single parameter and passes it to the parent. The view can be accessed through `view` to forward attribute values.
 
 Everything else works just like custom views:
 - The class must be annotated with `@Styleable`
