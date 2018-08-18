@@ -51,6 +51,24 @@ The same principle holds true no matter the number of styles. If they are to be 
 
 First, make sure the styles that can be applied to recyclable views have been linked to those views' classes using the `@Style` annotation:
 
+```kotlin
+@Styleable
+class MyView(...) : View(...) {
+
+    ...
+
+    companion object {
+
+        @Style
+        val PURPLE_STYLE = R.style.MyView_Purple
+
+        @Style
+        val GREEN_STYLE = R.style.MyView_Green
+    }
+}
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 @Styleable
 public class MyView extends View {
@@ -64,6 +82,7 @@ public class MyView extends View {
     ...
 }
 ```
+</details><br/>
 
 For more on the subject, see [[Linking Styles to Custom Views|Custom-Views#linking-styles-to-custom-views]].
 
@@ -71,18 +90,17 @@ Next, to ensure that your application's styleable views can be safely recycled, 
 
 ```java
 // Whichever activity is the entry to the application
-public class LauncherActivity extends Activity {
+class LauncherActivity : Activity() {
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    override fun onCreate(savedInstanceState: Bundle) {
         ...
 
         if (BuildConfig.DEBUG) {
             // The check can run asynchronously to minimize impact
-            AsyncTask.THREAD_POOL_EXECUTOR.execute(() -> {
+            AsyncTask.THREAD_POOL_EXECUTOR.execute {
                 // Will throw in case of failure
-                Paris.assertStylesContainSameAttributes(activity);
-            });
+                Paris.assertStylesContainSameAttributes(this)
+            }
         }
     }
 }
