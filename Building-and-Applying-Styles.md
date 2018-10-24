@@ -1,7 +1,13 @@
 Paris lets you apply styles programmatically to Android views, for example:
+```kotlin
+textView.style(R.style.Title1)
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 Paris.style(textView).apply(R.style.Title1);
 ```
+</details><br/>
 
 Where `textView` is an arbitrary `TextView` instance and `Title1` is defined as such:
 ```xml
@@ -27,14 +33,25 @@ To support third-party view types see [[View Proxies|View-Proxies]].
 ## Combining Styles
 
 Using style builders we can combine multiple styles and apply them as one:
+```kotlin
+textView.style {
+    // Adds all the attributes defined in the MyGreenTextView style.
+    add(R.style.MyGreenTextView)
+    // Adds all the attributes defined in the MySmallTextView style.
+    add(R.style.MySmallTextView)
+}
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 Paris.styleBuilder(textView)
+        // Adds all the attributes defined in the MyGreenTextView style.
         .add(R.style.MyGreenTextView)
+        // Adds all the attributes defined in the MySmallTextView style.
         .add(R.style.MySmallTextView)
         .apply();
 ```
-
-**Note:** We're calling `Paris.styleBuilder...` instead of `Paris.style...`.
+</details><br/>
 
 Where `MyGreenTextView` and `MySmallTextView` are defined as follows:
 ```xml
@@ -55,34 +72,66 @@ There is no limit to the number of styles that can be combined together.
 ## Defining Styles Programmatically
 
 XML can be a bit of a drag. Style builders enable us to define styles programmatically:
+```kotlin
+textView.style {
+    // Using an actual value.
+    textColor(Color.GREEN)
+    // Or a resource.
+    textSizeRes(R.dimen.my_text_size_small)
+}
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 Paris.styleBuilder(textView)
         .textColor(Color.GREEN) // Using an actual value
         .textSizeRes(R.dimen.my_text_size_small) // Or a resource
         .apply();
 ```
+</details><br/>
 
 They can be combined with style resources as well:
+```kotlin
+textView.style {
+    // Adds all the attributes defined in the MyGreenTextView style.
+    add(R.style.MyGreenTextView)
+    textSizeRes(R.dimen.my_text_size_small)
+}
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 Paris.styleBuilder(textView)
+        // Adds all the attributes defined in the MyGreenTextView style.
         .add(R.style.MyGreenTextView)
         .textSizeRes(R.dimen.my_text_size_small)
         .apply();
 ```
+</details><br/>
 
 The same rules apply: the small text size takes precedence over the one defined in the `MyGreenTextView` style because it was specified last.
 
 ## Style Objects
 
 It's also possible to save styles to apply them later:
+```kotlin
+val myStyle: Style = textViewStyle {
+    add(R.style.MyGreenTextView)
+    textSizeRes(R.dimen.my_text_size_small)
+}
+
+// Later:
+anyTextView.style(myStyle)
+```
+<details><summary>Click to see the example in Java.</summary>
+
 ```java
 Style myStyle = Paris.styleBuilder(textView)
         .add(R.style.MyGreenTextView)
         .textSizeRes(R.dimen.my_text_size_small)
         .build();
 
-// Later
+// Later:
 Paris.style(anyTextView).apply(myStyle);
 ```
-
-In this case a `TextView` instance is needed to access the style builder, but the resulting style is reusable and can be applied to any `TextView`. It is also possible to create style objects without a view instance, see [[Style Appliers and Builders|Style-Appliers-and-Builders]].
+</details>
