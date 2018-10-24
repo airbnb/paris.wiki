@@ -79,7 +79,7 @@ For more see [[Defining Styles Programmatically|Building-and-Applying-Styles#def
 
 ### Custom View Attributes
 
-Attributes are declared as followed:
+Attributes are declared as follows:
 ```xml
 <declare-styleable name="MyView">
     <attr name="title" format="string" />
