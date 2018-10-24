@@ -87,7 +87,9 @@ Paris.styleBuilder(myHeader)
                 .textSizeRes(R.dimen.text_size_regular))
         .apply();
 ```
-</details>
+</details><br/>
+
+**Attention:** Extension functions like `titleStyle` and `subtitleStyle` are generated during compilation by the Paris annotation processor. When new `@StyleableChild` annotations are added, the project must be (re)compiled once for the related functions to become available.
 
 ### Combining Substyles
 
@@ -215,6 +217,8 @@ Paris.styleBuilder(myView)
         .apply();
 ```
 </details><br/>
+
+**Attention:** Extension functions like `addRed` and `addGreen` are generated during compilation by the Paris annotation processor. When new `@Style` annotations are added, the project must be (re)compiled once for the related functions to become available.
 
 This doesn't prevent the application of other, non-linked styles.
 
