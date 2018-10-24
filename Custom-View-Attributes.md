@@ -150,7 +150,7 @@ Paris.styleBuilder(myView)
 ```
 </details><br/>
 
-Baller!
+**Attention:** Extension functions like `title` and `image` are generated during compilation by the Paris annotation processor. When new `@Attr` annotations are added, the project must be (re)compiled once for the related functions to become available.
 
 ## Attribute Formats and Parameter Types
 
