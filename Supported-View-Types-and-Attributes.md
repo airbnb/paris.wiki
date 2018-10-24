@@ -11,15 +11,20 @@ The following view types and attributes are currently supported:
 | android:drawableBottom ||
 | android:drawableLeft ||
 | android:drawableRight ||
+| android:drawablePadding ||
 | android:drawableTop ||
 | android:ellipsize ||
+| android:fontFamily ||
 | android:gravity ||
+| android:hint ||
+| android:inputType ||
 | android:letterSpacing ||
 | android:lines ||
 | android:lineSpacingExtra ||
 | android:lineSpacingMultiplier ||
 | android:maxLines ||
 | android:minLines ||
+| android:maxWidth ||
 | android:minWidth ||
 | android:singleLine ||
 | android:text ||
@@ -27,11 +32,14 @@ The following view types and attributes are currently supported:
 | android:textColor ||
 | android:textColorHint ||
 | android:textSize ||
+| android:textStyle ||
 
 | View | Description |
 | --- | --- |
 | android:alpha ||
 | android:background ||
+| android:backgroundTint ||
+| android:backgroundTintMode ||
 | android:contentDescription ||
 | android:elevation ||
 | android:foreground ||
@@ -41,10 +49,12 @@ The following view types and attributes are currently supported:
 | android:layout_margin ||
 | android:layout_marginBottom ||
 | android:layout_marginEnd ||
+| android:layout_marginHorizontal ||
 | android:layout_marginLeft ||
 | android:layout_marginRight ||
 | android:layout_marginStart ||
 | android:layout_marginTop ||
+| android:layout_marginVertical ||
 | android:minHeight ||
 | android:minWidth ||
 | android:padding ||
