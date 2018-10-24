@@ -2,7 +2,7 @@ Paris can be used in library modules and in projects with multiple modules. See 
 
 ## Paris Classes
 
-Each module generates a `Paris` class in its root package. Just like with the `R` class, make sure to import the `Paris` class associated with the current module.
+Each module generates a `Paris` class in its root package. Just like with the `R` class, make sure to import the `Paris` class associated with the current module. This only applies if you're using Java. In Kotlin, calls to `Paris` have been replaced with the `style` extension function which is always imported from the same package: `import com.airbnb.paris.extensions.style`.
 
 ## R Values and Annotations
 
@@ -28,17 +28,17 @@ Now make sure you use R2 instead of R inside all Paris annotations:
 
 ```kotlin
 @Styleable("MyHeader")
-class MyHeader(...) : ViewGroup(...) {
+class MyHeader(…) : ViewGroup(…) {
 
     @StyleableChild(R2.styleable.MyHeader_titleStyle)
-    lateinit var title: TextView
+    internal val title: TextView …
     
     @Attr(R2.styleable.MyHeader_title)
     fun setTitle(title: String?) {
-        ...
+        …
     }
 
-    ...
+    …
 }
 ```
 <details><summary>Click to see the example in Java.</summary>
@@ -52,10 +52,10 @@ public class MyHeader extends ViewGroup {
     
     @Attr(R2.styleable.MyHeader_title)
     public void setTitle(String title) {
-        ...
+        …
     }
 
-    ...
+    …
 }
 ```
 </details>
