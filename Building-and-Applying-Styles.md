@@ -84,8 +84,10 @@ textView.style {
 
 ```java
 Paris.styleBuilder(textView)
-        .textColor(Color.GREEN) // Using an actual value
-        .textSizeRes(R.dimen.my_text_size_small) // Or a resource
+        // Using an actual value.
+        .textColor(Color.GREEN)
+        // Or a resource.
+        .textSizeRes(R.dimen.my_text_size_small)
         .apply();
 ```
 </details><br/>
