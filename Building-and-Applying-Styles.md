@@ -30,6 +30,24 @@ To support custom views attributes see [[Custom Views|]].
 
 To support third-party view types see [[View Proxies|View-Proxies]].
 
+## Themes
+
+Themes can define default attribute values:
+```xml
+<style name="AppTheme">
+    <item name="android:textColor">@color/my_default_text_color</item>
+</style>
+```
+
+In the context of an Activity using this particular theme, any style applied to a `TextView` (or descendant) through Paris will apply the theme's text color unless it is overridden by the style.
+
+**Warning:** Many provided themes define the `android:textAppearance` attribute. For example, `Theme.AppCompat` and its variations set the text appearance to `@style/TextAppearance.Material` by default. This might lead to unexpected results because this default text appearance will be applied to your styled text views unless they override it or its attributes. Such behavior can be disabled at the theme level:
+```xml
+<style name="AppTheme" parent="Theme.AppCompat…">
+    <item name="android:textAppearance">@null</item>
+</style>
+```
+
 ## Combining Styles
 
 Using style builders we can combine multiple styles and apply them as one:
