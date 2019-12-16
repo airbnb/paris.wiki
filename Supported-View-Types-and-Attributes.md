@@ -29,6 +29,7 @@ The following view types and attributes are currently supported:
 | android:singleLine ||
 | android:text ||
 | android:textAllCaps ||
+| android:textAppearance ||
 | android:textColor ||
 | android:textColorHint ||
 | android:textSize ||
