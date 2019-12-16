@@ -5,6 +5,7 @@
 ### Core
 - [[Building and Applying Styles|Building-and-Applying-Styles]]
   - [[Supported Attributes|Supported-View-Types-and-Attributes]]
+  - [[Themes|Building-and-Applying-Styles#themes]]
   - [[Combining Styles|Building-and-Applying-Styles#combining-styles]]
   - [[Programmatic Styles|Building-and-Applying-Styles#defining-styles-programmatically]]
   - [[Style Objects|Building-and-Applying-Styles#style-objects]]
